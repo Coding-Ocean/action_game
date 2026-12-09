@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Banana Dash - 横スクロールアクション</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-wrapper">
+    <div class="stage-frame">
+      <canvas id="gameCanvas" width="800" height="450" aria-label="Banana Dash ゲーム画面"></canvas>
+
+      <div id="mobileControls" class="mobile-controls" aria-hidden="true">
+        <div class="mobile-left">
+          <div id="virtualStick" class="virtual-stick" role="group" aria-label="移動スティック">
+            <span class="stick-arrow stick-arrow-left" aria-hidden="true">◀</span>
+            <span class="stick-arrow stick-arrow-right" aria-hidden="true">▶</span>
+            <div id="virtualStickKnob" class="virtual-stick-knob"></div>
+          </div>
+        </div>
+
+        <div class="mobile-right">
+          <div class="mobile-sub-buttons">
+            <button type="button" id="btnMobilePause" class="mobile-sub-btn" data-key="KeyP" aria-label="ポーズ">II</button>
+            <button type="button" id="btnMobileRetry" class="mobile-sub-btn" data-key="KeyR" aria-label="リトライ">↻</button>
+          </div>
+          <button type="button" id="btnMobileJump" class="mobile-jump-btn" data-key="Space" aria-label="ジャンプ">JUMP</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="controls-bar">
+      <span>移動: <strong>← →</strong> / <strong>A D</strong></span>
+      <span>ジャンプ: <strong>Space</strong> / <strong>↑</strong> / <strong>W</strong></span>
+      <span>ポーズ: <strong>P</strong> / <strong>Esc</strong></span>
+      <span>リトライ: <strong>R</strong></span>
+      <span>ミュート: <strong>M</strong></span>
+    </p>
+  </main>
+  <script defer src="src/constants.js"></script>
+  <script defer src="src/assets.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/input.js"></script>
+  <script defer src="src/effects.js"></script>
+  <script defer src="src/stage.js"></script>
+  <script defer src="src/enemy.js"></script>
+  <script defer src="src/player.js"></script>
+  <script defer src="src/ui.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>
