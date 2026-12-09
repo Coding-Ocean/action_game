@@ -19,17 +19,21 @@
         settled = true;
         audio.removeEventListener('canplaythrough', finish);
         audio.removeEventListener('loadeddata', finish);
+        audio.removeEventListener('loadedmetadata', finish);
+        audio.removeEventListener('suspend', finish);
         audio.removeEventListener('error', finish);
         resolve(audio);
       };
       audio.preload = 'auto';
       audio.addEventListener('canplaythrough', finish, { once: true });
       audio.addEventListener('loadeddata', finish, { once: true });
+      audio.addEventListener('loadedmetadata', finish, { once: true });
+      audio.addEventListener('suspend', finish, { once: true });
       audio.addEventListener('error', finish, { once: true });
       audio.src = src;
       audio.load();
-      // ブラウザや file:// 環境でイベントが遅れる場合のタイムアウト保険
-      setTimeout(finish, 2500);
+      // モバイル環境ではユーザー操作まで音声読込が保留されるため短めのタイムアウトを設定
+      setTimeout(finish, 500);
     });
   }
 
